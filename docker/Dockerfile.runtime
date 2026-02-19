@@ -1,0 +1,14 @@
+# Service: config-service
+# Owner: team-platform
+ARG JDK_VERSION=17
+# Image: registry.sg-vul-app.example/config-service
+ARG APP_VERSION=2.3.0
+FROM eclipse-temurin:${JDK_VERSION}-jre
+LABEL org.opencontainers.image.title="config-service"
+ENV JAVA_OPTS="-Xms256m -Xmx512m"
+WORKDIR /opt/app
+COPY target/config-service.jar /opt/app/config-service.jar
+RUN mkdir -p /opt/app/logs
+USER 10001
+EXPOSE 8888
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar /opt/app/config-service.jar"]
