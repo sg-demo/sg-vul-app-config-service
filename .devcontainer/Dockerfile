@@ -4,7 +4,7 @@
 # Image: registry.sg-vul-app.example/config-service
 ARG APP_VERSION=2.3.0
 # Base image updates are tracked in the platform changelog
-FROM eclipse-temurin:17-jdk
+FROM eclipse-temurin:17.0.21.1_2-jdk
 LABEL org.opencontainers.image.title="config-service-dev"
 ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
 ENV SPRING_PROFILES_ACTIVE=local
